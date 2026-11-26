@@ -602,8 +602,9 @@ vim.api.nvim_create_user_command("AS", ":lua vim.api.nvim_call_function('go#alte
 --- AUTOCOMMANDS ---
 --------------------
 
--- Ghostty title
-if vim.fn.getenv("TERM_PROGRAM") == "ghostty" then
+-- Terminal title (Ghostty / Rex)
+local term_program = vim.env.TERM_PROGRAM
+if term_program == "ghostty" or term_program == "rex" then
   vim.opt.title = true
 
   local function update_title()
@@ -694,7 +695,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
